@@ -1,0 +1,99 @@
+{
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 6.8.11  2018-08-07 bk=1.4403 VDI=40 GEI=35 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port clka_0 -pg 1 -y 320 -defaultsOSRD
+preplace port reset_0 -pg 1 -y 290 -defaultsOSRD
+preplace inst IFIDregister_0 -pg 1 -lvl 4 -y 130 -defaultsOSRD
+preplace inst StatusRegister_0 -pg 1 -lvl 4 -y 990 -defaultsOSRD
+preplace inst xlslice_0 -pg 1 -lvl 8 -y 370 -defaultsOSRD
+preplace inst Mem_Reg_0 -pg 1 -lvl 11 -y 490 -defaultsOSRD
+preplace inst EXE_Reg_0 -pg 1 -lvl 8 -y 620 -defaultsOSRD
+preplace inst xlslice_1 -pg 1 -lvl 9 -y 450 -defaultsOSRD
+preplace inst EXE_Stage_0 -pg 1 -lvl 7 -y 420 -defaultsOSRD
+preplace inst WB_0 -pg 1 -lvl 12 -y 520 -defaultsOSRD
+preplace inst xlslice_2 -pg 1 -lvl 2 -y -180 -defaultsOSRD
+preplace inst dist_mem_gen_0 -pg 1 -lvl 10 -y 680 -defaultsOSRD
+preplace inst debouncer_0 -pg 1 -lvl 1 -y 300 -defaultsOSRD
+preplace inst xlconstant_3 -pg 1 -lvl 4 -y 380 -defaultsOSRD
+preplace inst xlconstant_4 -pg 1 -lvl 6 -y 510 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 4 -y 630 -defaultsOSRD
+preplace inst Hazard_0 -pg 1 -lvl 4 -y -310 -defaultsOSRD
+preplace inst IDEXregister_0 -pg 1 -lvl 6 -y 150 -defaultsOSRD
+preplace inst ID_0 -pg 1 -lvl 5 -y 80 -defaultsOSRD
+preplace inst IF_0 -pg 1 -lvl 3 -y 450 -defaultsOSRD
+preplace netloc EXE_Stage_0_memREnOut 1 3 5 820 520 N 520 1760 620 N 620 3120
+preplace netloc xlconstant_4_dout 1 6 1 N
+preplace netloc xlslice_2_Dout 1 2 2 460 -270 NJ
+preplace netloc StatusRegister_0_NOUT 1 4 1 1260
+preplace netloc IDEXregister_0_WB_EN_OUT 1 3 4 840 -190 1200 -210 1840 -130 2400
+preplace netloc ID_0_VOUT 1 5 1 N
+preplace netloc EXE_Reg_0_ALUResOut 1 8 3 3580 520 N 520 N
+preplace netloc IDEXregister_0_valRmOut 1 6 1 2310J
+preplace netloc IDEXregister_0_shiftOperandOut 1 6 1 2290J
+preplace netloc ID_0_Two_src 1 3 3 850 -180 NJ -180 1660
+preplace netloc EXE_Stage_0_ALURes 1 7 1 3110
+preplace netloc xlconstant_3_dout 1 4 2 N 380 1850
+preplace netloc ID_0_COUT 1 5 1 N
+preplace netloc clka_0_1 1 0 11 -60 370 N 370 430 350 800 -30 1260 -150 1810 -110 2410 230 3200 430 3540 390 3800 420 N
+preplace netloc IDEXregister_0_StatusRegCarryInOut 1 6 1 2280
+preplace netloc EXE_Stage_0_valRmOut 1 7 1 3100
+preplace netloc EXE_Stage_0_branchAddress 1 2 6 450 550 830J 540 1190J 660 NJ 660 NJ 660 3070
+preplace netloc StatusRegister_0_VOUT 1 4 1 1250
+preplace netloc EXE_Stage_0_memWEnOut 1 7 1 3180
+preplace netloc IF_0_pc_out 1 3 5 NJ 440 NJ 440 NJ 440 2270 600 3090
+preplace netloc ID_0_MEM_R_ENOut 1 5 1 1740
+preplace netloc EXE_Reg_0_MEM_W_EN_OUT 1 8 2 NJ 610 3780
+preplace netloc ID_0_MEM_W_ENOut 1 5 1 1750
+preplace netloc IDEXregister_0_PC_OUT 1 6 1 2360J
+preplace netloc ID_0_BOut 1 5 1 1760
+preplace netloc ID_0_SOut 1 5 1 1700
+preplace netloc IDEXregister_0_immOut 1 6 1 2300J
+preplace netloc IDEXregister_0_MEM_W_EN_OUT 1 6 1 2380
+preplace netloc ID_0_imm 1 5 1 1690
+preplace netloc EXE_Reg_0_valRmOut 1 8 2 N 650 3790
+preplace netloc WB_0_WB_Dest 1 4 9 1300 670 N 670 N 670 3160 440 3510 330 N 330 N 330 N 330 5280
+preplace netloc WB_0_WB_Value 1 4 9 1290 650 N 650 N 650 3190 460 3520 340 N 340 N 340 N 340 5270
+preplace netloc ID_0_Rm 1 5 1 1710
+preplace netloc xlslice_1_Dout 1 9 1 3810
+preplace netloc ID_0_Rn 1 5 1 1770
+preplace netloc dist_mem_gen_0_spo 1 10 1 4210
+preplace netloc IF_0_adder_out 1 3 1 780
+preplace netloc xlslice_0_Dout 1 3 6 860 760 N 760 N 760 N 760 N 760 3500J
+preplace netloc IDEXregister_0_EXE_CMD_OUT 1 6 1 2370J
+preplace netloc IDEXregister_0_MEM_R_EN_OUT 1 6 1 2390
+preplace netloc Mem_Reg_0_DataMemoryOutput32Bit_Out 1 11 1 4770
+preplace netloc IDEXregister_0_B_OUT 1 2 5 460 140 780J -150 1210J -200 1830J -120 2250
+preplace netloc Mem_Reg_0_AluRes_OUT 1 11 1 4780
+preplace netloc WB_0_WB_EN_OUT 1 4 9 1280 680 N 680 N 680 3080 450 3530 350 N 350 N 350 N 350 5260
+preplace netloc StatusRegister_0_ZOUT 1 4 1 1240
+preplace netloc IDEXregister_0_signedIMMOut 1 3 4 860 -170 1190 -220 1850 -140 2340J
+preplace netloc Mem_Reg_0_destOut 1 11 1 4760
+preplace netloc IDEXregister_0_S_OUT 1 3 4 870 720 NJ 720 NJ 720 2250
+preplace netloc ID_0_dest 1 5 1 1660
+preplace netloc ID_0_NOUT 1 5 1 N
+preplace netloc reset_0_1 1 0 1 N
+preplace netloc StatusRegister_0_COUT 1 4 1 1220
+preplace netloc reset_0_2 1 1 10 N 300 420 300 810 -10 1250 -170 1820 -100 2320 610 3130 470 3550 370 N 370 4220
+preplace netloc EXE_Reg_0_WB_EN_OUT 1 8 3 3570J 380 NJ 380 4200
+preplace netloc ID_0_src2_out 1 3 3 870 -160 1220 -190 1720
+preplace netloc EXE_Reg_0_destOut 1 3 8 830 530 1200J 640 NJ 640 NJ 640 3150J 480 3530 560 N 560 N
+preplace netloc Mem_Reg_0_WB_EN_OUT 1 11 1 4800
+preplace netloc ID_0_WB_ENOut 1 5 1 1730
+preplace netloc ID_0_valGeneratorIMM 1 5 1 1670
+preplace netloc EXE_Stage_0_WEout 1 7 1 3170
+preplace netloc IFIDregister_0_ID_PC 1 1 5 220 -120 N -120 N -120 1270 -160 1800J
+preplace netloc Mem_Reg_0_MEM_R_EN_OUT 1 11 1 4790
+preplace netloc IFIDregister_0_ID_Instruction 1 4 1 1190
+preplace netloc ID_0_EXE_CMDOut 1 5 1 1790
+preplace netloc Hazard_0_freeze 1 2 6 440 120 790J 20 1230 -230 1780 430 2260 630 3200
+preplace netloc ID_0_ZOUT 1 5 1 N
+preplace netloc IDEXregister_0_destOut 1 6 2 2350J 240 3140J
+preplace netloc blk_mem_gen_0_douta 1 3 1 850
+preplace netloc IDEXregister_0_valRnOut 1 6 1 2330J
+preplace netloc EXE_Reg_0_MEM_R_EN_OUT 1 8 3 3560J 360 NJ 360 4210
+preplace netloc ID_0_signedIMM 1 5 1 1680
+levelinfo -pg 1 -80 80 320 620 1030 1490 2070 2900 3350 3680 4100 4520 5070 5300 -top -470 -bot 1110
+"
+}
+0

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="EXE_MEM_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="EXE_MEM_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="916257201fs"></ZoomStartTime>
+      <ZoomEndTime time="1016748560fs"></ZoomEndTime>
+      <Cursor1Time time="1000000000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="261"></NameColumnWidth>
+      <ValueColumnWidth column_width="165"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="38" />
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/IDEXregister_0/PC" type="array">
+      <obj_property name="ElementShortName">PC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/IDEXregister_0/PC_OUT" type="array">
+      <obj_property name="ElementShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_OUT[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/rest" type="logic">
+      <obj_property name="ElementShortName">rest</obj_property>
+      <obj_property name="ObjectShortName">rest</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/MEM_R_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_R_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_R_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/MEM_W_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_W_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_W_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/WB_EN" type="logic">
+      <obj_property name="ElementShortName">WB_EN</obj_property>
+      <obj_property name="ObjectShortName">WB_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/EXE_CMD" type="array">
+      <obj_property name="ElementShortName">EXE_CMD[3:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_CMD[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/PC" type="array">
+      <obj_property name="ElementShortName">PC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/val1" type="array">
+      <obj_property name="ElementShortName">val1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">val1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/Rm" type="array">
+      <obj_property name="ElementShortName">Rm[31:0]</obj_property>
+      <obj_property name="ObjectShortName">Rm[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/imm" type="logic">
+      <obj_property name="ElementShortName">imm</obj_property>
+      <obj_property name="ObjectShortName">imm</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/shiftOperand" type="array">
+      <obj_property name="ElementShortName">shiftOperand[11:0]</obj_property>
+      <obj_property name="ObjectShortName">shiftOperand[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/signedIMM" type="array">
+      <obj_property name="ElementShortName">signedIMM[23:0]</obj_property>
+      <obj_property name="ObjectShortName">signedIMM[23:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/aluCarryOut" type="logic">
+      <obj_property name="ElementShortName">aluCarryOut</obj_property>
+      <obj_property name="ObjectShortName">aluCarryOut</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/memREnOut" type="logic">
+      <obj_property name="ElementShortName">memREnOut</obj_property>
+      <obj_property name="ObjectShortName">memREnOut</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/memWEnOut" type="logic">
+      <obj_property name="ElementShortName">memWEnOut</obj_property>
+      <obj_property name="ObjectShortName">memWEnOut</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/WEout" type="logic">
+      <obj_property name="ElementShortName">WEout</obj_property>
+      <obj_property name="ObjectShortName">WEout</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/N" type="logic">
+      <obj_property name="ElementShortName">N</obj_property>
+      <obj_property name="ObjectShortName">N</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/ALURes" type="array">
+      <obj_property name="ElementShortName">ALURes[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ALURes[31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/valRmOut" type="array">
+      <obj_property name="ElementShortName">valRmOut[31:0]</obj_property>
+      <obj_property name="ObjectShortName">valRmOut[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/branchAddress" type="array">
+      <obj_property name="ElementShortName">branchAddress[31:0]</obj_property>
+      <obj_property name="ObjectShortName">branchAddress[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Stage_0/statusBits" type="logic">
+      <obj_property name="ElementShortName">statusBits</obj_property>
+      <obj_property name="ObjectShortName">statusBits</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/freeze" type="logic">
+      <obj_property name="ElementShortName">freeze</obj_property>
+      <obj_property name="ObjectShortName">freeze</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/WB_EN" type="logic">
+      <obj_property name="ElementShortName">WB_EN</obj_property>
+      <obj_property name="ObjectShortName">WB_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/MEM_R_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_R_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_R_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/MEM_W_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_W_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_W_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/ALURes" type="array">
+      <obj_property name="ElementShortName">ALURes[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ALURes[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/valRm" type="array">
+      <obj_property name="ElementShortName">valRm[31:0]</obj_property>
+      <obj_property name="ObjectShortName">valRm[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/dest" type="array">
+      <obj_property name="ElementShortName">dest[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dest[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/WB_EN_OUT" type="logic">
+      <obj_property name="ElementShortName">WB_EN_OUT</obj_property>
+      <obj_property name="ObjectShortName">WB_EN_OUT</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/MEM_R_EN_OUT" type="logic">
+      <obj_property name="ElementShortName">MEM_R_EN_OUT</obj_property>
+      <obj_property name="ObjectShortName">MEM_R_EN_OUT</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/MEM_W_EN_OUT" type="logic">
+      <obj_property name="ElementShortName">MEM_W_EN_OUT</obj_property>
+      <obj_property name="ObjectShortName">MEM_W_EN_OUT</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/ALUResOut" type="array">
+      <obj_property name="ElementShortName">ALUResOut[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ALUResOut[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/valRmOut" type="array">
+      <obj_property name="ElementShortName">valRmOut[31:0]</obj_property>
+      <obj_property name="ObjectShortName">valRmOut[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/EXE_MEM_TB/uut/design_1_i/EXE_Reg_0/destOut" type="array">
+      <obj_property name="ElementShortName">destOut[3:0]</obj_property>
+      <obj_property name="ObjectShortName">destOut[3:0]</obj_property>
+   </wvobject>
+</wave_config>

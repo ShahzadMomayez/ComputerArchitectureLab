@@ -1,0 +1,51 @@
+// Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+// --------------------------------------------------------------------------------
+// Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+// Date        : Mon Apr 28 14:24:50 2025
+// Host        : LAPTOP-6OTSTSBM running 64-bit major release  (build 9200)
+// Command     : write_verilog -force -mode synth_stub -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
+//               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ design_1_ID_0_0_stub.v
+// Design      : design_1_ID_0_0
+// Purpose     : Stub declaration of top-level module interface
+// Device      : xc7z010clg400-1
+// --------------------------------------------------------------------------------
+
+// This empty module with port declaration file causes synthesis tools to infer a black box for IP.
+// The synthesis directives are for Synopsys Synplify support to prevent IO buffer insertion.
+// Please paste the declaration into a Verilog source file or add the file as an additional source.
+(* X_CORE_INFO = "ID,Vivado 2018.3" *)
+module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix(clk, rst, C, V, Z, N, WBWriteEnable, freeze, pc, 
+  instruction, WBValue, WBDest, Rn, Rm, imm, COUT, ZOUT, VOUT, NOUT, signedIMM, valGeneratorIMM, SOut, BOut, 
+  MEM_W_ENOut, MEM_R_ENOut, WB_ENOut, EXE_CMDOut, Two_src, src2_out, dest)
+/* synthesis syn_black_box black_box_pad_pin="clk,rst,C,V,Z,N,WBWriteEnable,freeze,pc[31:0],instruction[31:0],WBValue[31:0],WBDest[3:0],Rn[31:0],Rm[31:0],imm,COUT,ZOUT,VOUT,NOUT,signedIMM[23:0],valGeneratorIMM[11:0],SOut,BOut,MEM_W_ENOut,MEM_R_ENOut,WB_ENOut,EXE_CMDOut[3:0],Two_src,src2_out[3:0],dest[3:0]" */;
+  input clk;
+  input rst;
+  input C;
+  input V;
+  input Z;
+  input N;
+  input WBWriteEnable;
+  input freeze;
+  input [31:0]pc;
+  input [31:0]instruction;
+  input [31:0]WBValue;
+  input [3:0]WBDest;
+  output [31:0]Rn;
+  output [31:0]Rm;
+  output imm;
+  output COUT;
+  output ZOUT;
+  output VOUT;
+  output NOUT;
+  output [23:0]signedIMM;
+  output [11:0]valGeneratorIMM;
+  output SOut;
+  output BOut;
+  output MEM_W_ENOut;
+  output MEM_R_ENOut;
+  output WB_ENOut;
+  output [3:0]EXE_CMDOut;
+  output Two_src;
+  output [3:0]src2_out;
+  output [3:0]dest;
+endmodule
