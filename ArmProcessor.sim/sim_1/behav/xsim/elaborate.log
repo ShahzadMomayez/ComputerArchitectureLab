@@ -1,7 +1,69 @@
 Vivado Simulator 2018.3
 Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
-Running: D:/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 8df2c3ae4c3e451f8eda435d09688085 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L blk_mem_gen_v8_4_2 -L xlslice_v1_0_1 -L xlconstant_v1_1_5 -L dist_mem_gen_v8_0_12 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot Top_TB_behav xil_defaultlib.Top_TB xil_defaultlib.glbl -log elaborate.log 
+Running: D:/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 8df2c3ae4c3e451f8eda435d09688085 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L xlslice_v1_0_1 -L xlconstant_v1_1_5 -L dist_mem_gen_v8_0_12 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot Top_TB_behav xil_defaultlib.Top_TB xil_defaultlib.glbl -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
-INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package ieee.numeric_std
+Compiling package ieee.math_real
+Compiling module xil_defaultlib.RegisterPrime(WIDTH=1)
+Compiling module xil_defaultlib.RegisterPrime
+Compiling module xil_defaultlib.RegisterPrime(WIDTH=4)
+Compiling module xil_defaultlib.EXE_Reg
+Compiling module xil_defaultlib.design_1_EXE_Reg_0_0
+Compiling module xil_defaultlib.ALU
+Compiling module xil_defaultlib.ValGenerator
+Compiling module xil_defaultlib.EXE_Stage
+Compiling module xil_defaultlib.design_1_EXE_Stage_0_0
+Compiling module xil_defaultlib.Hazard
+Compiling module xil_defaultlib.design_1_Hazard_0_0
+Compiling module xil_defaultlib.RegisterPrime(WIDTH=12)
+Compiling module xil_defaultlib.RegisterPrime(WIDTH=24)
+Compiling module xil_defaultlib.IDEXregister
+Compiling module xil_defaultlib.design_1_IDEXregister_0_0
+Compiling module xil_defaultlib.RegisterFile
+Compiling module xil_defaultlib.ControlUnit
+Compiling module xil_defaultlib.CondtionCheck
+Compiling module xil_defaultlib.ID
+Compiling module xil_defaultlib.design_1_ID_0_0
+Compiling module xil_defaultlib.IFDFregister
+Compiling module xil_defaultlib.design_1_IFDFregister_0_0
+Compiling module xil_defaultlib.Mux
+Compiling module xil_defaultlib.PCModule
+Compiling module xil_defaultlib.AdderModule
+Compiling module xil_defaultlib.IF
+Compiling module xil_defaultlib.design_1_IF_0_0
+Compiling module xil_defaultlib.Mem_Reg
+Compiling module xil_defaultlib.design_1_Mem_Reg_0_0
+Compiling module xil_defaultlib.StatusRegister
+Compiling module xil_defaultlib.design_1_StatusRegister_0_0
+Compiling module xil_defaultlib.WB
+Compiling module xil_defaultlib.design_1_WB_0_0
+Compiling architecture behavioral of entity xil_defaultlib.debouncer [debouncer_default]
+Compiling module xil_defaultlib.design_1_debouncer_0_0
+Compiling module dist_mem_gen_v8_0_12.dist_mem_gen_v8_0_12(C_FAMILY="z...
+Compiling module xil_defaultlib.design_1_dist_mem_gen_0_0
+Compiling module dist_mem_gen_v8_0_12.dist_mem_gen_v8_0_12(C_FAMILY="z...
+Compiling module xil_defaultlib.design_1_dist_mem_gen_1_0
+Compiling module xil_defaultlib.design_1_ila_0_0
+Compiling module xlconstant_v1_1_5.xlconstant_v1_1_5_xlconstant(CON...
+Compiling module xil_defaultlib.design_1_xlconstant_3_0
+Compiling module xlconstant_v1_1_5.xlconstant_v1_1_5_xlconstant(CON...
+Compiling module xil_defaultlib.design_1_xlconstant_4_0
+Compiling module xlslice_v1_0_1.xlslice_v1_0_1_xlslice(DIN_FROM=...
+Compiling module xil_defaultlib.design_1_xlslice_0_0
+Compiling module xil_defaultlib.design_1_xlslice_1_0
+Compiling module xlslice_v1_0_1.xlslice_v1_0_1_xlslice(DIN_FROM=...
+Compiling module xil_defaultlib.design_1_xlslice_2_0
+Compiling module xil_defaultlib.design_1
+Compiling module xil_defaultlib.Top_TB
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot Top_TB_behav

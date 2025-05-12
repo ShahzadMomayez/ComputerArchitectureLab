@@ -1,8 +1,8 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Mon Apr 28 14:24:50 2025
-// Host        : LAPTOP-6OTSTSBM running 64-bit major release  (build 9200)
+// Date        : Mon May 12 14:40:00 2025
+// Host        : DESKTOP-RISUA75 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
 //               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ design_1_ID_0_0_stub.v
 // Design      : design_1_ID_0_0
@@ -16,8 +16,8 @@
 (* X_CORE_INFO = "ID,Vivado 2018.3" *)
 module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix(clk, rst, C, V, Z, N, WBWriteEnable, freeze, pc, 
   instruction, WBValue, WBDest, Rn, Rm, imm, COUT, ZOUT, VOUT, NOUT, signedIMM, valGeneratorIMM, SOut, BOut, 
-  MEM_W_ENOut, MEM_R_ENOut, WB_ENOut, EXE_CMDOut, Two_src, src2_out, dest)
-/* synthesis syn_black_box black_box_pad_pin="clk,rst,C,V,Z,N,WBWriteEnable,freeze,pc[31:0],instruction[31:0],WBValue[31:0],WBDest[3:0],Rn[31:0],Rm[31:0],imm,COUT,ZOUT,VOUT,NOUT,signedIMM[23:0],valGeneratorIMM[11:0],SOut,BOut,MEM_W_ENOut,MEM_R_ENOut,WB_ENOut,EXE_CMDOut[3:0],Two_src,src2_out[3:0],dest[3:0]" */;
+  MEM_W_ENOut, MEM_R_ENOut, WB_ENOut, EXE_CMDOut, Two_src, src2_out, dest, r0, r1, r2, r3, r4, r5)
+/* synthesis syn_black_box black_box_pad_pin="clk,rst,C,V,Z,N,WBWriteEnable,freeze,pc[31:0],instruction[31:0],WBValue[31:0],WBDest[3:0],Rn[31:0],Rm[31:0],imm,COUT,ZOUT,VOUT,NOUT,signedIMM[23:0],valGeneratorIMM[11:0],SOut,BOut,MEM_W_ENOut,MEM_R_ENOut,WB_ENOut,EXE_CMDOut[3:0],Two_src,src2_out[3:0],dest[3:0],r0[31:0],r1[31:0],r2[31:0],r3[31:0],r4[31:0],r5[31:0]" */;
   input clk;
   input rst;
   input C;
@@ -48,4 +48,10 @@ module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix(clk, rst, C, V, Z, N, WBWriteEn
   output Two_src;
   output [3:0]src2_out;
   output [3:0]dest;
+  output [31:0]r0;
+  output [31:0]r1;
+  output [31:0]r2;
+  output [31:0]r3;
+  output [31:0]r4;
+  output [31:0]r5;
 endmodule

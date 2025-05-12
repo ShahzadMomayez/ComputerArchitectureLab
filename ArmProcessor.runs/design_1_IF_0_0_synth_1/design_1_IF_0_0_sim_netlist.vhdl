@@ -1,8 +1,8 @@
 -- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
--- Date        : Mon May 12 09:40:17 2025
--- Host        : LAPTOP-6OTSTSBM running 64-bit major release  (build 9200)
+-- Date        : Mon May 12 14:30:01 2025
+-- Host        : DESKTOP-RISUA75 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
 --               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ design_1_IF_0_0_sim_netlist.vhdl
 -- Design      : design_1_IF_0_0
@@ -164,8 +164,7 @@ entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule is
     branch_address : in STD_LOGIC_VECTOR ( 31 downto 0 );
     branch_taken : in STD_LOGIC;
     clk : in STD_LOGIC;
-    reset : in STD_LOGIC;
-    freeze_sig : in STD_LOGIC
+    reset : in STD_LOGIC
   );
 end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule;
 
@@ -190,10 +189,10 @@ architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule is
   signal \PC[27]_i_3_n_0\ : STD_LOGIC;
   signal \PC[27]_i_4_n_0\ : STD_LOGIC;
   signal \PC[27]_i_5_n_0\ : STD_LOGIC;
+  signal \PC[31]_i_2_n_0\ : STD_LOGIC;
   signal \PC[31]_i_3_n_0\ : STD_LOGIC;
   signal \PC[31]_i_4_n_0\ : STD_LOGIC;
   signal \PC[31]_i_5_n_0\ : STD_LOGIC;
-  signal \PC[31]_i_6_n_0\ : STD_LOGIC;
   signal \PC[3]_i_2_n_0\ : STD_LOGIC;
   signal \PC[3]_i_3_n_0\ : STD_LOGIC;
   signal \PC[3]_i_4_n_0\ : STD_LOGIC;
@@ -243,13 +242,13 @@ architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule is
   signal \PC_reg[27]_i_1_n_5\ : STD_LOGIC;
   signal \PC_reg[27]_i_1_n_6\ : STD_LOGIC;
   signal \PC_reg[27]_i_1_n_7\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_1\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_2\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_3\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_4\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_5\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_6\ : STD_LOGIC;
-  signal \PC_reg[31]_i_2_n_7\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_1\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_2\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_3\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_4\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_5\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_6\ : STD_LOGIC;
+  signal \PC_reg[31]_i_1_n_7\ : STD_LOGIC;
   signal \PC_reg[3]_i_1_n_0\ : STD_LOGIC;
   signal \PC_reg[3]_i_1_n_1\ : STD_LOGIC;
   signal \PC_reg[3]_i_1_n_2\ : STD_LOGIC;
@@ -266,9 +265,8 @@ architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule is
   signal \PC_reg[7]_i_1_n_5\ : STD_LOGIC;
   signal \PC_reg[7]_i_1_n_6\ : STD_LOGIC;
   signal \PC_reg[7]_i_1_n_7\ : STD_LOGIC;
-  signal p_0_in : STD_LOGIC;
   signal \^pc_out\ : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \NLW_PC_reg[31]_i_2_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_PC_reg[31]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
 begin
   pc_out(31 downto 0) <= \^pc_out\(31 downto 0);
 \PC[11]_i_2\: unisim.vcomponents.LUT3
@@ -471,15 +469,7 @@ begin
       I2 => \^pc_out\(24),
       O => \PC[27]_i_5_n_0\
     );
-\PC[31]_i_1\: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => freeze_sig,
-      O => p_0_in
-    );
-\PC[31]_i_3\: unisim.vcomponents.LUT3
+\PC[31]_i_2\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
@@ -487,9 +477,9 @@ begin
       I0 => branch_address(31),
       I1 => branch_taken,
       I2 => \^pc_out\(31),
-      O => \PC[31]_i_3_n_0\
+      O => \PC[31]_i_2_n_0\
     );
-\PC[31]_i_4\: unisim.vcomponents.LUT3
+\PC[31]_i_3\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
@@ -497,9 +487,9 @@ begin
       I0 => branch_address(30),
       I1 => branch_taken,
       I2 => \^pc_out\(30),
-      O => \PC[31]_i_4_n_0\
+      O => \PC[31]_i_3_n_0\
     );
-\PC[31]_i_5\: unisim.vcomponents.LUT3
+\PC[31]_i_4\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
@@ -507,9 +497,9 @@ begin
       I0 => branch_address(29),
       I1 => branch_taken,
       I2 => \^pc_out\(29),
-      O => \PC[31]_i_5_n_0\
+      O => \PC[31]_i_4_n_0\
     );
-\PC[31]_i_6\: unisim.vcomponents.LUT3
+\PC[31]_i_5\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
@@ -517,7 +507,7 @@ begin
       I0 => branch_address(28),
       I1 => branch_taken,
       I2 => \^pc_out\(28),
-      O => \PC[31]_i_6_n_0\
+      O => \PC[31]_i_5_n_0\
     );
 \PC[3]_i_2\: unisim.vcomponents.LUT3
     generic map(
@@ -612,7 +602,7 @@ begin
 \PC_reg[0]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[3]_i_1_n_7\,
       Q => \^pc_out\(0)
@@ -620,7 +610,7 @@ begin
 \PC_reg[10]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[11]_i_1_n_5\,
       Q => \^pc_out\(10)
@@ -628,7 +618,7 @@ begin
 \PC_reg[11]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[11]_i_1_n_4\,
       Q => \^pc_out\(11)
@@ -654,7 +644,7 @@ begin
 \PC_reg[12]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[15]_i_1_n_7\,
       Q => \^pc_out\(12)
@@ -662,7 +652,7 @@ begin
 \PC_reg[13]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[15]_i_1_n_6\,
       Q => \^pc_out\(13)
@@ -670,7 +660,7 @@ begin
 \PC_reg[14]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[15]_i_1_n_5\,
       Q => \^pc_out\(14)
@@ -678,7 +668,7 @@ begin
 \PC_reg[15]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[15]_i_1_n_4\,
       Q => \^pc_out\(15)
@@ -704,7 +694,7 @@ begin
 \PC_reg[16]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[19]_i_1_n_7\,
       Q => \^pc_out\(16)
@@ -712,7 +702,7 @@ begin
 \PC_reg[17]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[19]_i_1_n_6\,
       Q => \^pc_out\(17)
@@ -720,7 +710,7 @@ begin
 \PC_reg[18]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[19]_i_1_n_5\,
       Q => \^pc_out\(18)
@@ -728,7 +718,7 @@ begin
 \PC_reg[19]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[19]_i_1_n_4\,
       Q => \^pc_out\(19)
@@ -754,7 +744,7 @@ begin
 \PC_reg[1]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[3]_i_1_n_6\,
       Q => \^pc_out\(1)
@@ -762,7 +752,7 @@ begin
 \PC_reg[20]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[23]_i_1_n_7\,
       Q => \^pc_out\(20)
@@ -770,7 +760,7 @@ begin
 \PC_reg[21]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[23]_i_1_n_6\,
       Q => \^pc_out\(21)
@@ -778,7 +768,7 @@ begin
 \PC_reg[22]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[23]_i_1_n_5\,
       Q => \^pc_out\(22)
@@ -786,7 +776,7 @@ begin
 \PC_reg[23]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[23]_i_1_n_4\,
       Q => \^pc_out\(23)
@@ -812,7 +802,7 @@ begin
 \PC_reg[24]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[27]_i_1_n_7\,
       Q => \^pc_out\(24)
@@ -820,7 +810,7 @@ begin
 \PC_reg[25]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[27]_i_1_n_6\,
       Q => \^pc_out\(25)
@@ -828,7 +818,7 @@ begin
 \PC_reg[26]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[27]_i_1_n_5\,
       Q => \^pc_out\(26)
@@ -836,7 +826,7 @@ begin
 \PC_reg[27]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[27]_i_1_n_4\,
       Q => \^pc_out\(27)
@@ -862,23 +852,23 @@ begin
 \PC_reg[28]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
-      D => \PC_reg[31]_i_2_n_7\,
+      D => \PC_reg[31]_i_1_n_7\,
       Q => \^pc_out\(28)
     );
 \PC_reg[29]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
-      D => \PC_reg[31]_i_2_n_6\,
+      D => \PC_reg[31]_i_1_n_6\,
       Q => \^pc_out\(29)
     );
 \PC_reg[2]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[3]_i_1_n_5\,
       Q => \^pc_out\(2)
@@ -886,41 +876,41 @@ begin
 \PC_reg[30]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
-      D => \PC_reg[31]_i_2_n_5\,
+      D => \PC_reg[31]_i_1_n_5\,
       Q => \^pc_out\(30)
     );
 \PC_reg[31]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
-      D => \PC_reg[31]_i_2_n_4\,
+      D => \PC_reg[31]_i_1_n_4\,
       Q => \^pc_out\(31)
     );
-\PC_reg[31]_i_2\: unisim.vcomponents.CARRY4
+\PC_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
       CI => \PC_reg[27]_i_1_n_0\,
-      CO(3) => \NLW_PC_reg[31]_i_2_CO_UNCONNECTED\(3),
-      CO(2) => \PC_reg[31]_i_2_n_1\,
-      CO(1) => \PC_reg[31]_i_2_n_2\,
-      CO(0) => \PC_reg[31]_i_2_n_3\,
+      CO(3) => \NLW_PC_reg[31]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \PC_reg[31]_i_1_n_1\,
+      CO(1) => \PC_reg[31]_i_1_n_2\,
+      CO(0) => \PC_reg[31]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 0) => B"0000",
-      O(3) => \PC_reg[31]_i_2_n_4\,
-      O(2) => \PC_reg[31]_i_2_n_5\,
-      O(1) => \PC_reg[31]_i_2_n_6\,
-      O(0) => \PC_reg[31]_i_2_n_7\,
-      S(3) => \PC[31]_i_3_n_0\,
-      S(2) => \PC[31]_i_4_n_0\,
-      S(1) => \PC[31]_i_5_n_0\,
-      S(0) => \PC[31]_i_6_n_0\
+      O(3) => \PC_reg[31]_i_1_n_4\,
+      O(2) => \PC_reg[31]_i_1_n_5\,
+      O(1) => \PC_reg[31]_i_1_n_6\,
+      O(0) => \PC_reg[31]_i_1_n_7\,
+      S(3) => \PC[31]_i_2_n_0\,
+      S(2) => \PC[31]_i_3_n_0\,
+      S(1) => \PC[31]_i_4_n_0\,
+      S(0) => \PC[31]_i_5_n_0\
     );
 \PC_reg[3]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[3]_i_1_n_4\,
       Q => \^pc_out\(3)
@@ -947,7 +937,7 @@ begin
 \PC_reg[4]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[7]_i_1_n_7\,
       Q => \^pc_out\(4)
@@ -955,7 +945,7 @@ begin
 \PC_reg[5]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[7]_i_1_n_6\,
       Q => \^pc_out\(5)
@@ -963,7 +953,7 @@ begin
 \PC_reg[6]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[7]_i_1_n_5\,
       Q => \^pc_out\(6)
@@ -971,7 +961,7 @@ begin
 \PC_reg[7]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[7]_i_1_n_4\,
       Q => \^pc_out\(7)
@@ -997,7 +987,7 @@ begin
 \PC_reg[8]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[11]_i_1_n_7\,
       Q => \^pc_out\(8)
@@ -1005,7 +995,7 @@ begin
 \PC_reg[9]\: unisim.vcomponents.FDCE
      port map (
       C => clk,
-      CE => p_0_in,
+      CE => '1',
       CLR => reset,
       D => \PC_reg[11]_i_1_n_6\,
       Q => \^pc_out\(9)
@@ -1030,8 +1020,7 @@ entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_IF is
     branch_address : in STD_LOGIC_VECTOR ( 31 downto 0 );
     branch_taken : in STD_LOGIC;
     clk : in STD_LOGIC;
-    reset : in STD_LOGIC;
-    freeze_sig : in STD_LOGIC
+    reset : in STD_LOGIC
   );
 end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_IF;
 
@@ -1050,7 +1039,6 @@ pc1: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_PCModule
       branch_address(31 downto 0) => branch_address(31 downto 0),
       branch_taken => branch_taken,
       clk => clk,
-      freeze_sig => freeze_sig,
       pc_out(31 downto 0) => \^pc_out\(31 downto 0),
       reset => reset
     );
@@ -1095,7 +1083,6 @@ inst: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_IF
       branch_address(31 downto 0) => branch_address(31 downto 0),
       branch_taken => branch_taken,
       clk => clk,
-      freeze_sig => freeze_sig,
       pc_out(31 downto 0) => pc_out(31 downto 0),
       reset => reset
     );

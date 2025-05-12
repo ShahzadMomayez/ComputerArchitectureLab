@@ -1,15 +1,15 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Mon May 12 09:36:58 2025
-//Host        : LAPTOP-6OTSTSBM running 64-bit major release  (build 9200)
+//Date        : Mon May 12 15:00:57 2025
+//Host        : DESKTOP-RISUA75 running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
 //Purpose     : IP block netlist
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=18,numReposBlks=18,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=11,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=19,numReposBlks=19,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=11,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clka_0,
     reset_0);
@@ -78,19 +78,17 @@ module design_1
   wire [3:0]WB_0_WB_Dest;
   wire WB_0_WB_EN_OUT;
   wire [31:0]WB_0_WB_Value;
-  wire [31:0]blk_mem_gen_0_douta;
   wire clka_0_1;
   wire [31:0]dist_mem_gen_0_spo;
-  wire reset_0_1;
-  wire [0:0]reset_0_2;
+  wire [31:0]dist_mem_gen_1_spo;
+  wire reset_0_2;
   wire [3:0]xlconstant_3_dout;
-  wire [0:0]xlconstant_4_dout;
   wire [12:0]xlslice_0_Dout;
   wire [12:0]xlslice_1_Dout;
   wire [3:0]xlslice_2_Dout;
 
   assign clka_0_1 = clka_0;
-  assign reset_0_1 = reset_0;
+  assign reset_0_2 = reset_0;
   design_1_EXE_Reg_0_0 EXE_Reg_0
        (.ALURes(EXE_Stage_0_ALURes),
         .ALUResOut(EXE_Reg_0_ALUResOut),
@@ -132,7 +130,7 @@ module design_1
        (.EXE_Dest(IDEXregister_0_destOut),
         .EXE_WB_EN(IDEXregister_0_WB_EN_OUT),
         .MEM_Dest(EXE_Reg_0_destOut),
-        .MEM_WB_EN(EXE_Stage_0_memREnOut),
+        .MEM_WB_EN(EXE_Reg_0_WB_EN_OUT),
         .Rn(xlslice_2_Dout),
         .Src_two(ID_0_src2_out),
         .Two_src(ID_0_Two_src),
@@ -208,18 +206,18 @@ module design_1
         .clk(clka_0_1),
         .flush(IDEXregister_0_B_OUT),
         .freeze(Hazard_0_freeze),
-        .instructionIn(blk_mem_gen_0_douta),
+        .instructionIn(dist_mem_gen_1_spo),
         .pc(IFIDregister_0_ID_PC),
         .pcIn(IF_0_adder_out),
         .reset(reset_0_2));
   design_1_IF_0_0 IF_0
        (.adder_out(IF_0_adder_out),
         .branch_address(EXE_Stage_0_branchAddress),
-        .branch_taken(xlconstant_4_dout),
+        .branch_taken(IDEXregister_0_B_OUT),
         .clk(clka_0_1),
         .freeze_sig(Hazard_0_freeze),
         .pc_out(IF_0_pc_out),
-        .reset(reset_0_1));
+        .reset(reset_0_2));
   design_1_Mem_Reg_0_0 Mem_Reg_0
        (.AluRes(EXE_Reg_0_ALUResOut),
         .AluRes_OUT(Mem_Reg_0_AluRes_OUT),
@@ -252,24 +250,30 @@ module design_1
         .WB_EN_OUT(WB_0_WB_EN_OUT),
         .WB_Value(WB_0_WB_Value),
         .dest(Mem_Reg_0_destOut));
-  design_1_blk_mem_gen_0_0 blk_mem_gen_0
-       (.addra(xlslice_0_Dout),
-        .clka(clka_0_1),
-        .douta(blk_mem_gen_0_douta));
   design_1_debouncer_0_0 debouncer_0
        (.CLK_I(clka_0_1),
-        .SIGNAL_I(reset_0_1),
-        .SIGNAL_O(reset_0_2));
+        .SIGNAL_I(reset_0_2));
   design_1_dist_mem_gen_0_0 dist_mem_gen_0
        (.a(xlslice_1_Dout),
         .clk(clka_0_1),
         .d(EXE_Reg_0_valRmOut),
         .spo(dist_mem_gen_0_spo),
         .we(EXE_Reg_0_MEM_W_EN_OUT));
+  design_1_dist_mem_gen_1_0 dist_mem_gen_1
+       (.a(xlslice_0_Dout),
+        .spo(dist_mem_gen_1_spo));
+  design_1_ila_0_0 ila_0
+       (.clk(clka_0_1),
+        .probe0({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .probe1({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .probe2({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .probe3({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .probe4({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .probe5(reset_0_2));
   design_1_xlconstant_3_0 xlconstant_3
        (.dout(xlconstant_3_dout));
   design_1_xlconstant_4_0 xlconstant_4
-       (.dout(xlconstant_4_dout));
+       ();
   design_1_xlslice_0_0 xlslice_0
        (.Din(IF_0_pc_out),
         .Dout(xlslice_0_Dout));

@@ -277,23 +277,6 @@ proc create_root_design { parentCell } {
      return 1
    }
   
-  # Create instance: blk_mem_gen_0, and set properties
-  set blk_mem_gen_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:blk_mem_gen:8.4 blk_mem_gen_0 ]
-  set_property -dict [ list \
-   CONFIG.Byte_Size {9} \
-   CONFIG.Coe_File {../../../../../../output.coe} \
-   CONFIG.EN_SAFETY_CKT {false} \
-   CONFIG.Enable_32bit_Address {false} \
-   CONFIG.Enable_A {Always_Enabled} \
-   CONFIG.Load_Init_File {true} \
-   CONFIG.Memory_Type {Single_Port_ROM} \
-   CONFIG.Port_A_Write_Rate {0} \
-   CONFIG.Register_PortA_Output_of_Memory_Primitives {true} \
-   CONFIG.Use_Byte_Write_Enable {false} \
-   CONFIG.Use_RSTA_Pin {false} \
-   CONFIG.use_bram_block {Stand_Alone} \
- ] $blk_mem_gen_0
-
   # Create instance: debouncer_0, and set properties
   set block_name debouncer
   set block_cell_name debouncer_0
@@ -313,6 +296,34 @@ proc create_root_design { parentCell } {
    CONFIG.input_options {non_registered} \
    CONFIG.memory_type {single_port_ram} \
  ] $dist_mem_gen_0
+
+  # Create instance: dist_mem_gen_1, and set properties
+  set dist_mem_gen_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:dist_mem_gen:8.0 dist_mem_gen_1 ]
+  set_property -dict [ list \
+   CONFIG.coefficient_file {../../../../../../../../../firstSessionVivado/output_ultimate.coe} \
+   CONFIG.data_width {32} \
+   CONFIG.depth {8192} \
+   CONFIG.memory_type {rom} \
+ ] $dist_mem_gen_1
+
+  # Create instance: ila_0, and set properties
+  set ila_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:ila:6.2 ila_0 ]
+  set_property -dict [ list \
+   CONFIG.C_ENABLE_ILA_AXI_MON {false} \
+   CONFIG.C_MONITOR_TYPE {Native} \
+   CONFIG.C_NUM_OF_PROBES {6} \
+   CONFIG.C_PROBE0_TYPE {1} \
+   CONFIG.C_PROBE0_WIDTH {32} \
+   CONFIG.C_PROBE1_TYPE {1} \
+   CONFIG.C_PROBE1_WIDTH {32} \
+   CONFIG.C_PROBE2_TYPE {1} \
+   CONFIG.C_PROBE2_WIDTH {32} \
+   CONFIG.C_PROBE3_TYPE {1} \
+   CONFIG.C_PROBE3_WIDTH {32} \
+   CONFIG.C_PROBE4_TYPE {1} \
+   CONFIG.C_PROBE4_WIDTH {32} \
+   CONFIG.C_PROBE5_TYPE {2} \
+ ] $ila_0
 
   # Create instance: xlconstant_3, and set properties
   set xlconstant_3 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_3 ]
@@ -353,18 +364,18 @@ proc create_root_design { parentCell } {
   connect_bd_net -net EXE_Reg_0_ALUResOut [get_bd_pins EXE_Reg_0/ALUResOut] [get_bd_pins Mem_Reg_0/AluRes] [get_bd_pins xlslice_1/Din]
   connect_bd_net -net EXE_Reg_0_MEM_R_EN_OUT [get_bd_pins EXE_Reg_0/MEM_R_EN_OUT] [get_bd_pins Mem_Reg_0/MEM_R_EN]
   connect_bd_net -net EXE_Reg_0_MEM_W_EN_OUT [get_bd_pins EXE_Reg_0/MEM_W_EN_OUT] [get_bd_pins dist_mem_gen_0/we]
-  connect_bd_net -net EXE_Reg_0_WB_EN_OUT [get_bd_pins EXE_Reg_0/WB_EN_OUT] [get_bd_pins Mem_Reg_0/WB_EN]
+  connect_bd_net -net EXE_Reg_0_WB_EN_OUT [get_bd_pins EXE_Reg_0/WB_EN_OUT] [get_bd_pins Hazard_0/MEM_WB_EN] [get_bd_pins Mem_Reg_0/WB_EN]
   connect_bd_net -net EXE_Reg_0_destOut [get_bd_pins EXE_Reg_0/destOut] [get_bd_pins Hazard_0/MEM_Dest] [get_bd_pins Mem_Reg_0/dest]
   connect_bd_net -net EXE_Reg_0_valRmOut [get_bd_pins EXE_Reg_0/valRmOut] [get_bd_pins dist_mem_gen_0/d]
   connect_bd_net -net EXE_Stage_0_ALURes [get_bd_pins EXE_Reg_0/ALURes] [get_bd_pins EXE_Stage_0/ALURes]
   connect_bd_net -net EXE_Stage_0_WEout [get_bd_pins EXE_Reg_0/WB_EN] [get_bd_pins EXE_Stage_0/WEout]
   connect_bd_net -net EXE_Stage_0_branchAddress [get_bd_pins EXE_Stage_0/branchAddress] [get_bd_pins IF_0/branch_address]
-  connect_bd_net -net EXE_Stage_0_memREnOut [get_bd_pins EXE_Reg_0/MEM_R_EN] [get_bd_pins EXE_Stage_0/memREnOut] [get_bd_pins Hazard_0/MEM_WB_EN]
+  connect_bd_net -net EXE_Stage_0_memREnOut [get_bd_pins EXE_Reg_0/MEM_R_EN] [get_bd_pins EXE_Stage_0/memREnOut]
   connect_bd_net -net EXE_Stage_0_memWEnOut [get_bd_pins EXE_Reg_0/MEM_W_EN] [get_bd_pins EXE_Stage_0/memWEnOut]
   connect_bd_net -net EXE_Stage_0_statusBits [get_bd_pins EXE_Stage_0/statusBits] [get_bd_pins StatusRegister_0/StatusBits]
   connect_bd_net -net EXE_Stage_0_valRmOut [get_bd_pins EXE_Reg_0/valRm] [get_bd_pins EXE_Stage_0/valRmOut]
   connect_bd_net -net Hazard_0_freeze [get_bd_pins EXE_Reg_0/freeze] [get_bd_pins Hazard_0/freeze] [get_bd_pins IDEXregister_0/freeze] [get_bd_pins ID_0/freeze] [get_bd_pins IFIDregister_0/freeze] [get_bd_pins IF_0/freeze_sig] [get_bd_pins Mem_Reg_0/freeze]
-  connect_bd_net -net IDEXregister_0_B_OUT [get_bd_pins IDEXregister_0/B_OUT] [get_bd_pins IDEXregister_0/flush] [get_bd_pins IFIDregister_0/flush]
+  connect_bd_net -net IDEXregister_0_B_OUT [get_bd_pins IDEXregister_0/B_OUT] [get_bd_pins IDEXregister_0/flush] [get_bd_pins IFIDregister_0/flush] [get_bd_pins IF_0/branch_taken]
   connect_bd_net -net IDEXregister_0_EXE_CMD_OUT [get_bd_pins EXE_Stage_0/EXE_CMD] [get_bd_pins IDEXregister_0/EXE_CMD_OUT]
   connect_bd_net -net IDEXregister_0_MEM_R_EN_OUT [get_bd_pins EXE_Stage_0/MEM_R_EN] [get_bd_pins IDEXregister_0/MEM_R_EN_OUT]
   connect_bd_net -net IDEXregister_0_MEM_W_EN_OUT [get_bd_pins EXE_Stage_0/MEM_W_EN] [get_bd_pins IDEXregister_0/MEM_W_EN_OUT]
@@ -412,14 +423,12 @@ proc create_root_design { parentCell } {
   connect_bd_net -net WB_0_WB_Dest [get_bd_pins ID_0/WBDest] [get_bd_pins WB_0/WB_Dest]
   connect_bd_net -net WB_0_WB_EN_OUT [get_bd_pins ID_0/WBWriteEnable] [get_bd_pins WB_0/WB_EN_OUT]
   connect_bd_net -net WB_0_WB_Value [get_bd_pins ID_0/WBValue] [get_bd_pins WB_0/WB_Value]
-  connect_bd_net -net blk_mem_gen_0_douta [get_bd_pins IFIDregister_0/instructionIn] [get_bd_pins blk_mem_gen_0/douta]
-  connect_bd_net -net clka_0_1 [get_bd_ports clka_0] [get_bd_pins EXE_Reg_0/clk] [get_bd_pins EXE_Stage_0/clk] [get_bd_pins IDEXregister_0/clk] [get_bd_pins ID_0/clk] [get_bd_pins IFIDregister_0/clk] [get_bd_pins IF_0/clk] [get_bd_pins Mem_Reg_0/clk] [get_bd_pins StatusRegister_0/clk] [get_bd_pins blk_mem_gen_0/clka] [get_bd_pins debouncer_0/CLK_I] [get_bd_pins dist_mem_gen_0/clk]
+  connect_bd_net -net clka_0_1 [get_bd_ports clka_0] [get_bd_pins EXE_Reg_0/clk] [get_bd_pins EXE_Stage_0/clk] [get_bd_pins IDEXregister_0/clk] [get_bd_pins ID_0/clk] [get_bd_pins IFIDregister_0/clk] [get_bd_pins IF_0/clk] [get_bd_pins Mem_Reg_0/clk] [get_bd_pins StatusRegister_0/clk] [get_bd_pins debouncer_0/CLK_I] [get_bd_pins dist_mem_gen_0/clk] [get_bd_pins ila_0/clk]
   connect_bd_net -net dist_mem_gen_0_spo [get_bd_pins Mem_Reg_0/DataMemoryOutput32Bit] [get_bd_pins dist_mem_gen_0/spo]
-  connect_bd_net -net reset_0_1 [get_bd_ports reset_0] [get_bd_pins IF_0/reset] [get_bd_pins debouncer_0/SIGNAL_I]
-  connect_bd_net -net reset_0_2 [get_bd_pins EXE_Reg_0/rst] [get_bd_pins EXE_Stage_0/rest] [get_bd_pins IDEXregister_0/rst] [get_bd_pins ID_0/rst] [get_bd_pins IFIDregister_0/reset] [get_bd_pins Mem_Reg_0/rst] [get_bd_pins StatusRegister_0/rst] [get_bd_pins debouncer_0/SIGNAL_O]
+  connect_bd_net -net dist_mem_gen_1_spo [get_bd_pins IFIDregister_0/instructionIn] [get_bd_pins dist_mem_gen_1/spo]
+  connect_bd_net -net reset_0_2 [get_bd_ports reset_0] [get_bd_pins EXE_Reg_0/rst] [get_bd_pins EXE_Stage_0/rest] [get_bd_pins IDEXregister_0/rst] [get_bd_pins ID_0/rst] [get_bd_pins IFIDregister_0/reset] [get_bd_pins IF_0/reset] [get_bd_pins Mem_Reg_0/rst] [get_bd_pins StatusRegister_0/rst] [get_bd_pins debouncer_0/SIGNAL_I] [get_bd_pins ila_0/probe5]
   connect_bd_net -net xlconstant_3_dout [get_bd_pins IDEXregister_0/src1] [get_bd_pins xlconstant_3/dout]
-  connect_bd_net -net xlconstant_4_dout [get_bd_pins IF_0/branch_taken] [get_bd_pins xlconstant_4/dout]
-  connect_bd_net -net xlslice_0_Dout [get_bd_pins blk_mem_gen_0/addra] [get_bd_pins xlslice_0/Dout]
+  connect_bd_net -net xlslice_0_Dout [get_bd_pins dist_mem_gen_1/a] [get_bd_pins xlslice_0/Dout]
   connect_bd_net -net xlslice_1_Dout [get_bd_pins dist_mem_gen_0/a] [get_bd_pins xlslice_1/Dout]
   connect_bd_net -net xlslice_2_Dout [get_bd_pins Hazard_0/Rn] [get_bd_pins xlslice_2/Dout]
 

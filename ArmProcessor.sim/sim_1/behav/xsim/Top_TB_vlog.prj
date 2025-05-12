@@ -20,7 +20,6 @@ verilog xil_defaultlib  \
 "../../../../ArmProcessor.srcs/sources_1/new/Mem_Reg.v" \
 "../../../../ArmProcessor.srcs/sources_1/new/WB.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_IF_0_0/sim/design_1_IF_0_0.v" \
-"../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_blk_mem_gen_0_0/sim/design_1_blk_mem_gen_0_0.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_xlslice_0_0/sim/design_1_xlslice_0_0.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_IDEXregister_0_0/sim/design_1_IDEXregister_0_0.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_IFDFregister_0_0/sim/design_1_IFDFregister_0_0.v" \
@@ -38,6 +37,8 @@ verilog xil_defaultlib  \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_StatusRegister_0_0/sim/design_1_StatusRegister_0_0.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_Mem_Reg_0_0/sim/design_1_Mem_Reg_0_0.v" \
 "../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_WB_0_0/sim/design_1_WB_0_0.v" \
+"../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_ila_0_0/sim/design_1_ila_0_0.v" \
+"../../../../ArmProcessor.ip_user_files/bd/design_1/ip/design_1_dist_mem_gen_1_0/sim/design_1_dist_mem_gen_1_0.v" \
 "../../../../ArmProcessor.srcs/sim_1/new/Top_TB.v" \
 
 # compile glbl module

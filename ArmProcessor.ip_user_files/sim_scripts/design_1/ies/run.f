@@ -1,4 +1,5 @@
 -makelib ies_lib/xil_defaultlib -sv \
+  "D:/Vivado/2018.3/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
   "D:/Vivado/2018.3/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 -endlib
 -makelib ies_lib/xpm \
@@ -6,12 +7,6 @@
 -endlib
 -makelib ies_lib/xil_defaultlib \
   "../../../bd/design_1/ip/design_1_IF_0_0/sim/design_1_IF_0_0.v" \
--endlib
--makelib ies_lib/blk_mem_gen_v8_4_2 \
-  "../../../../ArmProcessor.srcs/sources_1/bd/design_1/ipshared/37c2/simulation/blk_mem_gen_v8_4.v" \
--endlib
--makelib ies_lib/xil_defaultlib \
-  "../../../bd/design_1/ip/design_1_blk_mem_gen_0_0/sim/design_1_blk_mem_gen_0_0.v" \
 -endlib
 -makelib ies_lib/xlslice_v1_0_1 \
   "../../../../ArmProcessor.srcs/sources_1/bd/design_1/ipshared/f3db/hdl/xlslice_v1_0_vl_rfs.v" \
@@ -44,6 +39,8 @@
   "../../../bd/design_1/ip/design_1_StatusRegister_0_0/sim/design_1_StatusRegister_0_0.v" \
   "../../../bd/design_1/ip/design_1_Mem_Reg_0_0/sim/design_1_Mem_Reg_0_0.v" \
   "../../../bd/design_1/ip/design_1_WB_0_0/sim/design_1_WB_0_0.v" \
+  "../../../bd/design_1/ip/design_1_ila_0_0/sim/design_1_ila_0_0.v" \
+  "../../../bd/design_1/ip/design_1_dist_mem_gen_1_0/sim/design_1_dist_mem_gen_1_0.v" \
 -endlib
 -makelib ies_lib/xil_defaultlib \
   glbl.v

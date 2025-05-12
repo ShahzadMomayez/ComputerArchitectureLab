@@ -24,7 +24,8 @@ module RegisterFile(input clk, rst,
                     input[3:0] src1, src2, destWB,
                     input[31:0] resultWB,
                     input writeBackEn,
-                    output reg [31:0] reg1, reg2);
+                    output reg [31:0] reg1, reg2,
+                    output [31:0] r0, r1, r2, r3, r4, r5);
 
     reg[31:0] registers[0:15];
     
@@ -59,4 +60,10 @@ module RegisterFile(input clk, rst,
         reg1=registers[src1];
         reg2=registers[src2];
     end
+    assign r0 = registers[0];
+    assign r1 = registers[1];
+    assign r2 = registers[2];
+    assign r3 = registers[3];
+    assign r4 = registers[4];
+    assign r5 = registers[5];
 endmodule

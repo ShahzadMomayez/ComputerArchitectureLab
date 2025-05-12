@@ -85,7 +85,13 @@ module design_1_ID_0_0 (
   EXE_CMDOut,
   Two_src,
   src2_out,
-  dest
+  dest,
+  r0,
+  r1,
+  r2,
+  r3,
+  r4,
+  r5
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clka_0, INSERT_VIP 0" *)
@@ -122,6 +128,12 @@ output wire [3 : 0] EXE_CMDOut;
 output wire Two_src;
 output wire [3 : 0] src2_out;
 output wire [3 : 0] dest;
+output wire [31 : 0] r0;
+output wire [31 : 0] r1;
+output wire [31 : 0] r2;
+output wire [31 : 0] r3;
+output wire [31 : 0] r4;
+output wire [31 : 0] r5;
 
   ID inst (
     .clk(clk),
@@ -153,6 +165,12 @@ output wire [3 : 0] dest;
     .EXE_CMDOut(EXE_CMDOut),
     .Two_src(Two_src),
     .src2_out(src2_out),
-    .dest(dest)
+    .dest(dest),
+    .r0(r0),
+    .r1(r1),
+    .r2(r2),
+    .r3(r3),
+    .r4(r4),
+    .r5(r5)
   );
 endmodule

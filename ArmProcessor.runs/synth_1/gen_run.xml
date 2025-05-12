@@ -190,13 +190,13 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2018"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_IFDFregister_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_blk_mem_gen_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_debouncer_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_ID_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_IFDFregister_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_EXE_Stage_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_ID_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_debouncer_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_IF_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_IDEXregister_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_EXE_Reg_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_IDEXregister_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_ila_0_0"/>
 </GenRun>

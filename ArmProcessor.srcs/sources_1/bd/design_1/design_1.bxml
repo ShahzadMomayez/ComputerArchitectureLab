@@ -2,21 +2,13 @@
 <Root MajorVersion="0" MinorVersion="36">
   <CompositeFile CompositeFileTopName="design_1" CanBeSetAsTop="false" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1747030179"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1747030179"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1747030179"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1747030179"/>
+    <Generation Name="SYNTHESIS" State="RESET" Timestamp="1747049642"/>
+    <Generation Name="IMPLEMENTATION" State="RESET" Timestamp="1747049642"/>
+    <Generation Name="SIMULATION" State="RESET" Timestamp="1747049642"/>
+    <Generation Name="HW_HANDOFF" State="RESET" Timestamp="1747049642"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
       <File Name="ip\design_1_IF_0_0\design_1_IF_0_0.xci" Type="IP">
         <Instance HierarchyPath="IF_0"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
-      <File Name="ip\design_1_blk_mem_gen_0_0\design_1_blk_mem_gen_0_0.xci" Type="IP">
-        <Instance HierarchyPath="blk_mem_gen_0"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>
@@ -156,6 +148,22 @@
       </File>
       <File Name="ip\design_1_WB_0_0\design_1_WB_0_0.xci" Type="IP">
         <Instance HierarchyPath="WB_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\design_1_ila_0_0\design_1_ila_0_0.xci" Type="IP">
+        <Instance HierarchyPath="ila_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\design_1_dist_mem_gen_1_0\design_1_dist_mem_gen_1_0.xci" Type="IP">
+        <Instance HierarchyPath="dist_mem_gen_1"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>

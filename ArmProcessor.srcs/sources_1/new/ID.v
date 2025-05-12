@@ -32,7 +32,8 @@ module ID(input clk, rst, C, V, Z, N, WBWriteEnable ,freeze,
             output[3:0] EXE_CMDOut,
             output Two_src,
             output[3:0] src2_out,
-            output[3:0] dest);
+            output[3:0] dest,
+            output [31:0] r0, r1, r2, r3, r4, r5);
 
 
 assign dest = instruction[15:12];
@@ -44,7 +45,24 @@ assign src2_out = src2; //output of mux
 
 wire [8:0] controlUnitOut;
 assign Two_src = (controlUnitOut[2])||(~instruction[25]);
-RegisterFile registerFile(clk, rst, instruction[19:16],src2,WBDest, WBValue, WBWriteEnable, Rn, Rm);
+//RegisterFile registerFile(clk, rst, instruction[19:16],src2,WBDest, WBValue, WBWriteEnable, Rn, Rm);
+RegisterFile registerFile(
+    .clk(clk),
+    .rst(rst),
+    .src1(instruction[19:16]),
+    .src2(src2),
+    .destWB(WBDest),
+    .resultWB(WBValue),
+    .writeBackEn(WBWriteEnable),
+    .reg1(Rn),
+    .reg2(Rm),
+    .r0(r0),
+    .r1(r1),
+    .r2(r2),
+    .r3(r3),
+    .r4(r4),
+    .r5(r5)
+);
 assign src2 = (controlUnitOut[2]==1'b0)? instruction[3:0] : instruction[15:12]; //mux2to1
 //module ControlUnit( input[3:0] OPCode,
                     // input[[1:0]] Mode, 
@@ -72,8 +90,3 @@ assign VOUT = V;
 assign ZOUT = Z;
 assign NOUT = N;
 endmodule
-
-
-
-
-

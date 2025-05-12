@@ -22,6 +22,7 @@
 
 module Top_TB();
     reg clka_0, reset_0;
+    
     design_1 design_1_i
        (.clka_0(clka_0),
         .reset_0(reset_0));
