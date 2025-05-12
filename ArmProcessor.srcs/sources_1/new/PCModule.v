@@ -10,7 +10,9 @@ module PCModule (
     always @(posedge clk or posedge reset) begin
         if (reset)
             PC <= 32'b0;
-        else
+        else if (!freeze_sig)
             PC <= next_PC;     
+        else 
+            PC <= next_PC;  
     end
 endmodule

@@ -67,11 +67,10 @@ module design_1_EXE_Stage_0_0 (
   imm,
   shiftOperand,
   signedIMM,
-  aluCarryOut,
+  carryIn,
   memREnOut,
   memWEnOut,
   WEout,
-  N,
   ALURes,
   valRmOut,
   branchAddress,
@@ -92,15 +91,14 @@ input wire [31 : 0] Rm;
 input wire imm;
 input wire [11 : 0] shiftOperand;
 input wire [23 : 0] signedIMM;
-input wire aluCarryOut;
+input wire carryIn;
 output wire memREnOut;
 output wire memWEnOut;
 output wire WEout;
-output wire N;
 output wire [31 : 0] ALURes;
 output wire [31 : 0] valRmOut;
 output wire [31 : 0] branchAddress;
-output wire statusBits;
+output wire [3 : 0] statusBits;
 
   EXE_Stage inst (
     .clk(clk),
@@ -115,11 +113,10 @@ output wire statusBits;
     .imm(imm),
     .shiftOperand(shiftOperand),
     .signedIMM(signedIMM),
-    .aluCarryOut(aluCarryOut),
+    .carryIn(carryIn),
     .memREnOut(memREnOut),
     .memWEnOut(memWEnOut),
     .WEout(WEout),
-    .N(N),
     .ALURes(ALURes),
     .valRmOut(valRmOut),
     .branchAddress(branchAddress),

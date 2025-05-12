@@ -27,5 +27,5 @@ module Mux (
     input wire sel,         
     output wire [31:0] out  
 );
-    assign out = sel ? in1 : in0;  
+    assign out = (sel==1'b1)? in1 : in0;  
 endmodule

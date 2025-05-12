@@ -57,10 +57,12 @@
 module design_1_IFDFregister_0_0 (
   clk,
   reset,
-  IF_Instruction,
-  IF_PC,
-  ID_Instruction,
-  ID_PC
+  freeze,
+  flush,
+  pcIn,
+  instructionIn,
+  pc,
+  Instruction
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET reset, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clka_0, INSERT_VIP 0" *)
@@ -69,17 +71,21 @@ input wire clk;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset RST" *)
 input wire reset;
-input wire [31 : 0] IF_Instruction;
-input wire [31 : 0] IF_PC;
-output wire [31 : 0] ID_Instruction;
-output wire [31 : 0] ID_PC;
+input wire freeze;
+input wire flush;
+input wire [31 : 0] pcIn;
+input wire [31 : 0] instructionIn;
+output wire [31 : 0] pc;
+output wire [31 : 0] Instruction;
 
   IFDFregister inst (
     .clk(clk),
     .reset(reset),
-    .IF_Instruction(IF_Instruction),
-    .IF_PC(IF_PC),
-    .ID_Instruction(ID_Instruction),
-    .ID_PC(ID_PC)
+    .freeze(freeze),
+    .flush(flush),
+    .pcIn(pcIn),
+    .instructionIn(instructionIn),
+    .pc(pc),
+    .Instruction(Instruction)
   );
 endmodule

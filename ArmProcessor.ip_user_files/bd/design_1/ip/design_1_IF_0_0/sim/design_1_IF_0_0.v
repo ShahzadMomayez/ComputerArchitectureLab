@@ -55,8 +55,8 @@
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_IF_0_0 (
-  in1_mux,
-  sig_mux,
+  branch_address,
+  branch_taken,
   clk,
   reset,
   freeze_sig,
@@ -64,8 +64,8 @@ module design_1_IF_0_0 (
   adder_out
 );
 
-input wire in1_mux;
-input wire sig_mux;
+input wire [31 : 0] branch_address;
+input wire branch_taken;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET reset, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clka_0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
@@ -77,8 +77,8 @@ output wire [31 : 0] pc_out;
 output wire [31 : 0] adder_out;
 
   IF inst (
-    .in1_mux(in1_mux),
-    .sig_mux(sig_mux),
+    .branch_address(branch_address),
+    .branch_taken(branch_taken),
     .clk(clk),
     .reset(reset),
     .freeze_sig(freeze_sig),

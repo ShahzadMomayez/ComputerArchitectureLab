@@ -1,10 +1,10 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Mon Apr 28 15:18:40 2025
+// Date        : Mon May 12 08:32:33 2025
 // Host        : LAPTOP-6OTSTSBM running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim {g:/Uni/Uni8/CA Lab/New
-//               folder/ArmProcessor/ArmProcessor/ArmProcessor.srcs/sources_1/bd/design_1/ip/design_1_EXE_Reg_0_0/design_1_EXE_Reg_0_0_sim_netlist.v}
+// Command     : write_verilog -force -mode funcsim {G:/Uni/Uni8/CA
+//               Lab/Github/ComputerArchitectureLab/ArmProcessor.srcs/sources_1/bd/design_1/ip/design_1_EXE_Reg_0_0/design_1_EXE_Reg_0_0_sim_netlist.v}
 // Design      : design_1_EXE_Reg_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -58,6 +58,7 @@ module design_1_EXE_Reg_0_0
   wire clk;
   wire [3:0]dest;
   wire [3:0]destOut;
+  wire freeze;
   wire rst;
   wire [31:0]valRm;
   wire [31:0]valRmOut;
@@ -74,6 +75,7 @@ module design_1_EXE_Reg_0_0
         .clk(clk),
         .dest(dest),
         .destOut(destOut),
+        .freeze(freeze),
         .rst(rst),
         .valRm(valRm),
         .valRmOut(valRmOut));
@@ -81,34 +83,36 @@ endmodule
 
 (* ORIG_REF_NAME = "EXE_Reg" *) 
 module design_1_EXE_Reg_0_0_EXE_Reg
-   (ALUResOut,
-    valRmOut,
-    destOut,
-    WB_EN_OUT,
+   (WB_EN_OUT,
     MEM_R_EN_OUT,
     MEM_W_EN_OUT,
-    ALURes,
+    ALUResOut,
+    valRmOut,
+    destOut,
+    WB_EN,
     clk,
     rst,
+    MEM_R_EN,
+    MEM_W_EN,
+    ALURes,
     valRm,
     dest,
-    WB_EN,
-    MEM_R_EN,
-    MEM_W_EN);
-  output [31:0]ALUResOut;
-  output [31:0]valRmOut;
-  output [3:0]destOut;
+    freeze);
   output WB_EN_OUT;
   output MEM_R_EN_OUT;
   output MEM_W_EN_OUT;
-  input [31:0]ALURes;
+  output [31:0]ALUResOut;
+  output [31:0]valRmOut;
+  output [3:0]destOut;
+  input WB_EN;
   input clk;
   input rst;
-  input [31:0]valRm;
-  input [3:0]dest;
-  input WB_EN;
   input MEM_R_EN;
   input MEM_W_EN;
+  input [31:0]ALURes;
+  input [31:0]valRm;
+  input [3:0]dest;
+  input freeze;
 
   wire [31:0]ALURes;
   wire [31:0]ALUResOut;
@@ -116,42 +120,51 @@ module design_1_EXE_Reg_0_0_EXE_Reg
   wire MEM_R_EN_OUT;
   wire MEM_W_EN;
   wire MEM_W_EN_OUT;
+  wire Reg4_n_0;
   wire WB_EN;
   wire WB_EN_OUT;
   wire clk;
   wire [3:0]dest;
   wire [3:0]destOut;
+  wire freeze;
   wire rst;
   wire [31:0]valRm;
   wire [31:0]valRmOut;
 
   design_1_EXE_Reg_0_0_RegisterPrime Reg1
-       (.WB_EN(WB_EN),
+       (.I1(Reg4_n_0),
+        .WB_EN(WB_EN),
         .WB_EN_OUT(WB_EN_OUT),
         .clk(clk),
         .rst(rst));
   design_1_EXE_Reg_0_0_RegisterPrime__parameterized1 Reg13
-       (.clk(clk),
+       (.I1(Reg4_n_0),
+        .clk(clk),
         .dest(dest),
         .destOut(destOut),
         .rst(rst));
   design_1_EXE_Reg_0_0_RegisterPrime_0 Reg2
-       (.MEM_R_EN(MEM_R_EN),
+       (.I8(Reg4_n_0),
+        .MEM_R_EN(MEM_R_EN),
         .MEM_R_EN_OUT(MEM_R_EN_OUT),
         .clk(clk),
         .rst(rst));
   design_1_EXE_Reg_0_0_RegisterPrime_1 Reg3
-       (.MEM_W_EN(MEM_W_EN),
+       (.I2(Reg4_n_0),
+        .MEM_W_EN(MEM_W_EN),
         .MEM_W_EN_OUT(MEM_W_EN_OUT),
         .clk(clk),
         .rst(rst));
   design_1_EXE_Reg_0_0_RegisterPrime__parameterized0 Reg4
        (.ALURes(ALURes),
         .ALUResOut(ALUResOut),
+        .I4(Reg4_n_0),
         .clk(clk),
+        .freeze(freeze),
         .rst(rst));
   design_1_EXE_Reg_0_0_RegisterPrime__parameterized0_2 Reg9
-       (.clk(clk),
+       (.I6(Reg4_n_0),
+        .clk(clk),
         .rst(rst),
         .valRm(valRm),
         .valRmOut(valRmOut));
@@ -160,14 +173,17 @@ endmodule
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime
    (WB_EN_OUT,
+    I1,
     WB_EN,
     clk,
     rst);
   output WB_EN_OUT;
+  input I1;
   input WB_EN;
   input clk;
   input rst;
 
+  wire I1;
   wire WB_EN;
   wire WB_EN_OUT;
   wire clk;
@@ -175,7 +191,7 @@ module design_1_EXE_Reg_0_0_RegisterPrime
 
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I1),
         .CLR(rst),
         .D(WB_EN),
         .Q(WB_EN_OUT));
@@ -184,14 +200,17 @@ endmodule
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime_0
    (MEM_R_EN_OUT,
+    I8,
     MEM_R_EN,
     clk,
     rst);
   output MEM_R_EN_OUT;
+  input I8;
   input MEM_R_EN;
   input clk;
   input rst;
 
+  wire I8;
   wire MEM_R_EN;
   wire MEM_R_EN_OUT;
   wire clk;
@@ -199,7 +218,7 @@ module design_1_EXE_Reg_0_0_RegisterPrime_0
 
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I8),
         .CLR(rst),
         .D(MEM_R_EN),
         .Q(MEM_R_EN_OUT));
@@ -208,14 +227,17 @@ endmodule
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime_1
    (MEM_W_EN_OUT,
+    I2,
     MEM_W_EN,
     clk,
     rst);
   output MEM_W_EN_OUT;
+  input I2;
   input MEM_W_EN;
   input clk;
   input rst;
 
+  wire I2;
   wire MEM_W_EN;
   wire MEM_W_EN_OUT;
   wire clk;
@@ -223,7 +245,7 @@ module design_1_EXE_Reg_0_0_RegisterPrime_1
 
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I2),
         .CLR(rst),
         .D(MEM_W_EN),
         .Q(MEM_W_EN_OUT));
@@ -231,209 +253,220 @@ endmodule
 
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime__parameterized0
-   (ALUResOut,
+   (I4,
+    ALUResOut,
+    freeze,
     ALURes,
     clk,
     rst);
+  output I4;
   output [31:0]ALUResOut;
+  input freeze;
   input [31:0]ALURes;
   input clk;
   input rst;
 
   wire [31:0]ALURes;
   wire [31:0]ALUResOut;
+  wire I4;
   wire clk;
+  wire freeze;
   wire rst;
 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \regVal[0]_i_1 
+       (.I0(freeze),
+        .O(I4));
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[0]),
         .Q(ALUResOut[0]));
   FDCE \regVal_reg[10] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[10]),
         .Q(ALUResOut[10]));
   FDCE \regVal_reg[11] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[11]),
         .Q(ALUResOut[11]));
   FDCE \regVal_reg[12] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[12]),
         .Q(ALUResOut[12]));
   FDCE \regVal_reg[13] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[13]),
         .Q(ALUResOut[13]));
   FDCE \regVal_reg[14] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[14]),
         .Q(ALUResOut[14]));
   FDCE \regVal_reg[15] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[15]),
         .Q(ALUResOut[15]));
   FDCE \regVal_reg[16] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[16]),
         .Q(ALUResOut[16]));
   FDCE \regVal_reg[17] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[17]),
         .Q(ALUResOut[17]));
   FDCE \regVal_reg[18] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[18]),
         .Q(ALUResOut[18]));
   FDCE \regVal_reg[19] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[19]),
         .Q(ALUResOut[19]));
   FDCE \regVal_reg[1] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[1]),
         .Q(ALUResOut[1]));
   FDCE \regVal_reg[20] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[20]),
         .Q(ALUResOut[20]));
   FDCE \regVal_reg[21] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[21]),
         .Q(ALUResOut[21]));
   FDCE \regVal_reg[22] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[22]),
         .Q(ALUResOut[22]));
   FDCE \regVal_reg[23] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[23]),
         .Q(ALUResOut[23]));
   FDCE \regVal_reg[24] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[24]),
         .Q(ALUResOut[24]));
   FDCE \regVal_reg[25] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[25]),
         .Q(ALUResOut[25]));
   FDCE \regVal_reg[26] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[26]),
         .Q(ALUResOut[26]));
   FDCE \regVal_reg[27] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[27]),
         .Q(ALUResOut[27]));
   FDCE \regVal_reg[28] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[28]),
         .Q(ALUResOut[28]));
   FDCE \regVal_reg[29] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[29]),
         .Q(ALUResOut[29]));
   FDCE \regVal_reg[2] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[2]),
         .Q(ALUResOut[2]));
   FDCE \regVal_reg[30] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[30]),
         .Q(ALUResOut[30]));
   FDCE \regVal_reg[31] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[31]),
         .Q(ALUResOut[31]));
   FDCE \regVal_reg[3] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[3]),
         .Q(ALUResOut[3]));
   FDCE \regVal_reg[4] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[4]),
         .Q(ALUResOut[4]));
   FDCE \regVal_reg[5] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[5]),
         .Q(ALUResOut[5]));
   FDCE \regVal_reg[6] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[6]),
         .Q(ALUResOut[6]));
   FDCE \regVal_reg[7] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[7]),
         .Q(ALUResOut[7]));
   FDCE \regVal_reg[8] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[8]),
         .Q(ALUResOut[8]));
   FDCE \regVal_reg[9] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I4),
         .CLR(rst),
         .D(ALURes[9]),
         .Q(ALUResOut[9]));
@@ -442,14 +475,17 @@ endmodule
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime__parameterized0_2
    (valRmOut,
+    I6,
     valRm,
     clk,
     rst);
   output [31:0]valRmOut;
+  input I6;
   input [31:0]valRm;
   input clk;
   input rst;
 
+  wire I6;
   wire clk;
   wire rst;
   wire [31:0]valRm;
@@ -457,193 +493,193 @@ module design_1_EXE_Reg_0_0_RegisterPrime__parameterized0_2
 
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[0]),
         .Q(valRmOut[0]));
   FDCE \regVal_reg[10] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[10]),
         .Q(valRmOut[10]));
   FDCE \regVal_reg[11] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[11]),
         .Q(valRmOut[11]));
   FDCE \regVal_reg[12] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[12]),
         .Q(valRmOut[12]));
   FDCE \regVal_reg[13] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[13]),
         .Q(valRmOut[13]));
   FDCE \regVal_reg[14] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[14]),
         .Q(valRmOut[14]));
   FDCE \regVal_reg[15] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[15]),
         .Q(valRmOut[15]));
   FDCE \regVal_reg[16] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[16]),
         .Q(valRmOut[16]));
   FDCE \regVal_reg[17] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[17]),
         .Q(valRmOut[17]));
   FDCE \regVal_reg[18] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[18]),
         .Q(valRmOut[18]));
   FDCE \regVal_reg[19] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[19]),
         .Q(valRmOut[19]));
   FDCE \regVal_reg[1] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[1]),
         .Q(valRmOut[1]));
   FDCE \regVal_reg[20] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[20]),
         .Q(valRmOut[20]));
   FDCE \regVal_reg[21] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[21]),
         .Q(valRmOut[21]));
   FDCE \regVal_reg[22] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[22]),
         .Q(valRmOut[22]));
   FDCE \regVal_reg[23] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[23]),
         .Q(valRmOut[23]));
   FDCE \regVal_reg[24] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[24]),
         .Q(valRmOut[24]));
   FDCE \regVal_reg[25] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[25]),
         .Q(valRmOut[25]));
   FDCE \regVal_reg[26] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[26]),
         .Q(valRmOut[26]));
   FDCE \regVal_reg[27] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[27]),
         .Q(valRmOut[27]));
   FDCE \regVal_reg[28] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[28]),
         .Q(valRmOut[28]));
   FDCE \regVal_reg[29] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[29]),
         .Q(valRmOut[29]));
   FDCE \regVal_reg[2] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[2]),
         .Q(valRmOut[2]));
   FDCE \regVal_reg[30] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[30]),
         .Q(valRmOut[30]));
   FDCE \regVal_reg[31] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[31]),
         .Q(valRmOut[31]));
   FDCE \regVal_reg[3] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[3]),
         .Q(valRmOut[3]));
   FDCE \regVal_reg[4] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[4]),
         .Q(valRmOut[4]));
   FDCE \regVal_reg[5] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[5]),
         .Q(valRmOut[5]));
   FDCE \regVal_reg[6] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[6]),
         .Q(valRmOut[6]));
   FDCE \regVal_reg[7] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[7]),
         .Q(valRmOut[7]));
   FDCE \regVal_reg[8] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[8]),
         .Q(valRmOut[8]));
   FDCE \regVal_reg[9] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I6),
         .CLR(rst),
         .D(valRm[9]),
         .Q(valRmOut[9]));
@@ -652,14 +688,17 @@ endmodule
 (* ORIG_REF_NAME = "RegisterPrime" *) 
 module design_1_EXE_Reg_0_0_RegisterPrime__parameterized1
    (destOut,
+    I1,
     dest,
     clk,
     rst);
   output [3:0]destOut;
+  input I1;
   input [3:0]dest;
   input clk;
   input rst;
 
+  wire I1;
   wire clk;
   wire [3:0]dest;
   wire [3:0]destOut;
@@ -667,25 +706,25 @@ module design_1_EXE_Reg_0_0_RegisterPrime__parameterized1
 
   FDCE \regVal_reg[0] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I1),
         .CLR(rst),
         .D(dest[0]),
         .Q(destOut[0]));
   FDCE \regVal_reg[1] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I1),
         .CLR(rst),
         .D(dest[1]),
         .Q(destOut[1]));
   FDCE \regVal_reg[2] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I1),
         .CLR(rst),
         .D(dest[2]),
         .Q(destOut[2]));
   FDCE \regVal_reg[3] 
        (.C(clk),
-        .CE(1'b1),
+        .CE(I1),
         .CLR(rst),
         .D(dest[3]),
         .Q(destOut[3]));

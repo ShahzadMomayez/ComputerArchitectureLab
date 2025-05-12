@@ -68,6 +68,7 @@ module design_1_IDEXregister_0_0 (
   valRn,
   valRm,
   imm,
+  StatusRegCarryIn,
   shiftOperand,
   signedIMM,
   dest,
@@ -83,6 +84,7 @@ module design_1_IDEXregister_0_0 (
   valRnOut,
   valRmOut,
   immOut,
+  StatusRegCarryInOut,
   shiftOperandOut,
   signedIMMOut,
   destOut,
@@ -108,6 +110,7 @@ input wire [31 : 0] PC;
 input wire [31 : 0] valRn;
 input wire [31 : 0] valRm;
 input wire imm;
+input wire StatusRegCarryIn;
 input wire [11 : 0] shiftOperand;
 input wire [23 : 0] signedIMM;
 input wire [3 : 0] dest;
@@ -123,6 +126,7 @@ output wire [31 : 0] PC_OUT;
 output wire [31 : 0] valRnOut;
 output wire [31 : 0] valRmOut;
 output wire immOut;
+output wire StatusRegCarryInOut;
 output wire [11 : 0] shiftOperandOut;
 output wire [23 : 0] signedIMMOut;
 output wire [3 : 0] destOut;
@@ -144,6 +148,7 @@ output wire [3 : 0] fu_src2;
     .valRn(valRn),
     .valRm(valRm),
     .imm(imm),
+    .StatusRegCarryIn(StatusRegCarryIn),
     .shiftOperand(shiftOperand),
     .signedIMM(signedIMM),
     .dest(dest),
@@ -159,6 +164,7 @@ output wire [3 : 0] fu_src2;
     .valRnOut(valRnOut),
     .valRmOut(valRmOut),
     .immOut(immOut),
+    .StatusRegCarryInOut(StatusRegCarryInOut),
     .shiftOperandOut(shiftOperandOut),
     .signedIMMOut(signedIMMOut),
     .destOut(destOut),

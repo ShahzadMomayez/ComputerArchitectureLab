@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='G:/Uni/Uni8/CA Lab/New folder/ArmProcessor/ArmProcessor/ArmProcessor.runs/design_1_blk_mem_gen_0_0_synth_1'
+HD_PWD='G:/Uni/Uni8/CA Lab/Github/ComputerArchitectureLab/ArmProcessor.runs/design_1_blk_mem_gen_0_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
