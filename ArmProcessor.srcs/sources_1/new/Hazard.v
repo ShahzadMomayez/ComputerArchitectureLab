@@ -47,6 +47,8 @@ module Hazard(
                 freeze_reg =  1'b1;
             if (MEM_WB_EN && (MEM_Dest == Rn || (Two_src && (MEM_Dest == Src_two))))
                 freeze_reg =  1'b1;
+                
+            
        // end
     end
 

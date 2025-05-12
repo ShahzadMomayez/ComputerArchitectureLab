@@ -78,5 +78,7 @@ INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SHAHZAD/00UT/sems/sem8/CA_LAB/Ar
 INFO: [VRFC 10-311] analyzing module design_1_ila_0_0
 INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SHAHZAD/00UT/sems/sem8/CA_LAB/ArmProcessor/Github/ComputerArchitectureLab/ArmProcessor.ip_user_files/bd/design_1/ip/design_1_dist_mem_gen_1_0/sim/design_1_dist_mem_gen_1_0.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module design_1_dist_mem_gen_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SHAHZAD/00UT/sems/sem8/CA_LAB/ArmProcessor/Github/ComputerArchitectureLab/ArmProcessor.ip_user_files/bd/design_1/ip/design_1_xlconstant_0_0/sim/design_1_xlconstant_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_1_xlconstant_0_0
 INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SHAHZAD/00UT/sems/sem8/CA_LAB/ArmProcessor/Github/ComputerArchitectureLab/ArmProcessor.srcs/sim_1/new/Top_TB.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module Top_TB

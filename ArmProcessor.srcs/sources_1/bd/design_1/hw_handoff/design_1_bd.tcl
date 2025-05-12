@@ -325,6 +325,9 @@ proc create_root_design { parentCell } {
    CONFIG.C_PROBE5_TYPE {2} \
  ] $ila_0
 
+  # Create instance: xlconstant_1, and set properties
+  set xlconstant_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_1 ]
+
   # Create instance: xlconstant_3, and set properties
   set xlconstant_3 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_3 ]
   set_property -dict [ list \
@@ -374,7 +377,7 @@ proc create_root_design { parentCell } {
   connect_bd_net -net EXE_Stage_0_memWEnOut [get_bd_pins EXE_Reg_0/MEM_W_EN] [get_bd_pins EXE_Stage_0/memWEnOut]
   connect_bd_net -net EXE_Stage_0_statusBits [get_bd_pins EXE_Stage_0/statusBits] [get_bd_pins StatusRegister_0/StatusBits]
   connect_bd_net -net EXE_Stage_0_valRmOut [get_bd_pins EXE_Reg_0/valRm] [get_bd_pins EXE_Stage_0/valRmOut]
-  connect_bd_net -net Hazard_0_freeze [get_bd_pins EXE_Reg_0/freeze] [get_bd_pins Hazard_0/freeze] [get_bd_pins IDEXregister_0/freeze] [get_bd_pins ID_0/freeze] [get_bd_pins IFIDregister_0/freeze] [get_bd_pins IF_0/freeze_sig] [get_bd_pins Mem_Reg_0/freeze]
+  connect_bd_net -net Hazard_0_freeze [get_bd_pins Hazard_0/freeze] [get_bd_pins ID_0/freeze] [get_bd_pins IFIDregister_0/freeze] [get_bd_pins IF_0/freeze_sig]
   connect_bd_net -net IDEXregister_0_B_OUT [get_bd_pins IDEXregister_0/B_OUT] [get_bd_pins IDEXregister_0/flush] [get_bd_pins IFIDregister_0/flush] [get_bd_pins IF_0/branch_taken]
   connect_bd_net -net IDEXregister_0_EXE_CMD_OUT [get_bd_pins EXE_Stage_0/EXE_CMD] [get_bd_pins IDEXregister_0/EXE_CMD_OUT]
   connect_bd_net -net IDEXregister_0_MEM_R_EN_OUT [get_bd_pins EXE_Stage_0/MEM_R_EN] [get_bd_pins IDEXregister_0/MEM_R_EN_OUT]
@@ -427,6 +430,7 @@ proc create_root_design { parentCell } {
   connect_bd_net -net dist_mem_gen_0_spo [get_bd_pins Mem_Reg_0/DataMemoryOutput32Bit] [get_bd_pins dist_mem_gen_0/spo]
   connect_bd_net -net dist_mem_gen_1_spo [get_bd_pins IFIDregister_0/instructionIn] [get_bd_pins dist_mem_gen_1/spo]
   connect_bd_net -net reset_0_2 [get_bd_ports reset_0] [get_bd_pins EXE_Reg_0/rst] [get_bd_pins EXE_Stage_0/rest] [get_bd_pins IDEXregister_0/rst] [get_bd_pins ID_0/rst] [get_bd_pins IFIDregister_0/reset] [get_bd_pins IF_0/reset] [get_bd_pins Mem_Reg_0/rst] [get_bd_pins StatusRegister_0/rst] [get_bd_pins debouncer_0/SIGNAL_I] [get_bd_pins ila_0/probe5]
+  connect_bd_net -net xlconstant_1_dout [get_bd_pins EXE_Reg_0/freeze] [get_bd_pins IDEXregister_0/freeze] [get_bd_pins Mem_Reg_0/freeze] [get_bd_pins xlconstant_1/dout]
   connect_bd_net -net xlconstant_3_dout [get_bd_pins IDEXregister_0/src1] [get_bd_pins xlconstant_3/dout]
   connect_bd_net -net xlslice_0_Dout [get_bd_pins dist_mem_gen_1/a] [get_bd_pins xlslice_0/Dout]
   connect_bd_net -net xlslice_1_Dout [get_bd_pins dist_mem_gen_0/a] [get_bd_pins xlslice_1/Dout]

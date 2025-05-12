@@ -56,6 +56,7 @@ vlog -work xil_defaultlib -64 "+incdir+../../../../ArmProcessor.srcs/sources_1/b
 "../../../bd/design_1/ip/design_1_WB_0_0/sim/design_1_WB_0_0.v" \
 "../../../bd/design_1/ip/design_1_ila_0_0/sim/design_1_ila_0_0.v" \
 "../../../bd/design_1/ip/design_1_dist_mem_gen_1_0/sim/design_1_dist_mem_gen_1_0.v" \
+"../../../bd/design_1/ip/design_1_xlconstant_0_0/sim/design_1_xlconstant_0_0.v" \
 
 vlog -work xil_defaultlib \
 "glbl.v"

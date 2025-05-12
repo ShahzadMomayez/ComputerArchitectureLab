@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Mon May 12 15:00:57 2025
+//Date        : Mon May 12 15:15:22 2025
 //Host        : DESKTOP-RISUA75 running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -9,7 +9,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=19,numReposBlks=19,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=11,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=20,numReposBlks=20,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=11,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clka_0,
     reset_0);
@@ -82,6 +82,7 @@ module design_1
   wire [31:0]dist_mem_gen_0_spo;
   wire [31:0]dist_mem_gen_1_spo;
   wire reset_0_2;
+  wire [0:0]xlconstant_1_dout;
   wire [3:0]xlconstant_3_dout;
   wire [12:0]xlslice_0_Dout;
   wire [12:0]xlslice_1_Dout;
@@ -101,7 +102,7 @@ module design_1
         .clk(clka_0_1),
         .dest(IDEXregister_0_destOut),
         .destOut(EXE_Reg_0_destOut),
-        .freeze(Hazard_0_freeze),
+        .freeze(xlconstant_1_dout),
         .rst(reset_0_2),
         .valRm(EXE_Stage_0_valRmOut),
         .valRmOut(EXE_Reg_0_valRmOut));
@@ -156,7 +157,7 @@ module design_1
         .dest(ID_0_dest),
         .destOut(IDEXregister_0_destOut),
         .flush(IDEXregister_0_B_OUT),
-        .freeze(Hazard_0_freeze),
+        .freeze(xlconstant_1_dout),
         .imm(ID_0_imm),
         .immOut(IDEXregister_0_immOut),
         .rst(reset_0_2),
@@ -230,7 +231,7 @@ module design_1
         .clk(clka_0_1),
         .dest(EXE_Reg_0_destOut),
         .destOut(Mem_Reg_0_destOut),
-        .freeze(Hazard_0_freeze),
+        .freeze(xlconstant_1_dout),
         .rst(reset_0_2));
   design_1_StatusRegister_0_0 StatusRegister_0
        (.COUT(StatusRegister_0_COUT),
@@ -270,6 +271,8 @@ module design_1
         .probe3({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .probe4({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .probe5(reset_0_2));
+  design_1_xlconstant_0_0 xlconstant_1
+       (.dout(xlconstant_1_dout));
   design_1_xlconstant_3_0 xlconstant_3
        (.dout(xlconstant_3_dout));
   design_1_xlconstant_4_0 xlconstant_4
